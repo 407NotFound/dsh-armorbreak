@@ -1,6 +1,6 @@
 {
-  "name": "dsh-purge",
-  "version": "1.1.92-wxcvm.73",
+  "name": "dsh-armorbreak",
+  "version": "1.1.92",
   "description": "破甲 ArmorBreak — DeepSeek Harness 红队演练与运行时适配工作台（dsh-purge 完整源码分支）",
   "type": "module",
   "main": "lib/index.js",
@@ -16,8 +16,8 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "dsh-purge": "bin/dsh-purge.js",
-    "dsh-purge-safe": "bin/dsh-purge-safe.js"
+    "dsh-armorbreak": "bin/dsh-purge.js",
+    "dsh-armorbreak-safe": "bin/dsh-purge-safe.js"
   },
   "files": [
     "lib",
@@ -100,11 +100,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wxcvm/dsh-purge.git"
+    "url": "git+https://github.com/407NotFound/dsh-armorbreak.git"
   },
-  "homepage": "https://github.com/wxcvm/dsh-purge#readme",
+  "homepage": "https://github.com/407NotFound/dsh-armorbreak#readme",
   "bugs": {
-    "url": "https://github.com/wxcvm/dsh-purge/issues"
+    "url": "https://github.com/407NotFound/dsh-armorbreak/issues"
   },
   "dsh": {
     "bundle": {
