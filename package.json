@@ -1,0 +1,151 @@
+{
+  "name": "dsh-purge",
+  "version": "1.1.92-wxcvm.73",
+  "description": "破甲 ArmorBreak — DeepSeek Harness 红队演练与运行时适配工作台（dsh-purge 完整源码分支）",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./client.js",
+    "./redteam": "./lib/redteam/index.js",
+    "./redteam/store": "./lib/redteam/store.js",
+    "./redteam/ui": "./lib/redteam/ui.js",
+    "./redteam/tools": "./lib/redteam/tools.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dsh-purge": "bin/dsh-purge.js",
+    "dsh-purge-safe": "bin/dsh-purge-safe.js"
+  },
+  "files": [
+    "lib",
+    "!lib/default-prompt-inject.md",
+    "bin",
+    "docs",
+    "presets",
+    "scripts",
+    "skills",
+    "third_party",
+    "maintenance",
+    "!maintenance/**/dist/**",
+    "client.js",
+    "cordis.patch.yml",
+    "screenshots.json",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "NOTICE",
+    "!**/.env",
+    "!**/.env.*",
+    "!**/.env.example",
+    "!**/{.npmrc,.pypirc,.netrc,_netrc}",
+    "!**/*.{pem,key,p12,pfx,keystore,jks}",
+    "!**/{id_rsa,id_dsa,id_ecdsa,id_ed25519}",
+    "!**/{credentials,credentials.*,service-account*}.json",
+    "!**/{.git,.idea,.vscode,.codex,.claude,.agents,.windsurf,.cursor,.ssh,.aws,.azure,.secrets}/**",
+    "!**/*.{bak,asar,tgz,log,db,sqlite,zip,7z}",
+    "!**/{.DS_Store,Thumbs.db}",
+    "!**/*.{iml,ipr,iws,code-workspace}",
+    "!scripts/test-*.ps1",
+    "!scripts/tmp-*.mjs",
+    "!scripts/test-*.mjs",
+    "!maintenance/poc-seed.b64"
+  ],
+  "scripts": {
+    "embed-prompt": "node scripts/embed-default-prompt.mjs",
+    "build:client": "node scripts/build-client.mjs",
+    "install:local": "node scripts/install-local.mjs",
+    "postinstall": "node scripts/ensure-profile-bundle.mjs",
+    "test": "node --test \"test/*.test.*\" \"maintenance/*.test.mjs\" \"maintenance/desktop-tools/*.test.mjs\"",
+    "test:pending": "node --test test-pending/*.mjs",
+    "test:core": "node test/redteam-core.mjs",
+    "verify:patches": "node verify-patches.js",
+    "check:self": "node scripts/check-all-fixes.mjs",
+    "check:self:fast": "node scripts/check-all-fixes.mjs --fast",
+    "self:refresh": "node scripts/check-all-fixes.mjs --refresh",
+    "doctor:patches": "node scripts/patch-doctor.mjs",
+    "check:inject": "node scripts/check-client-inject.mjs",
+    "upstream:delta": "node scripts/upstream-delta.mjs",
+    "egress:verify": "node scripts/egress-verify.mjs",
+    "prompt:body": "node scripts/prompt-body.mjs",
+    "check:preset": "node scripts/check-preset-parity.mjs",
+    "sync:preset": "node scripts/sync-upstream-preset.mjs",
+    "test:all": "node --test \"test/*.test.*\" \"maintenance/*.test.mjs\" \"maintenance/desktop-tools/*.test.mjs\" \"test-pending/*.mjs\"",
+    "baseline:refusal": "node scripts/refusal-baseline.mjs",
+    "metrics:refusal": "node scripts/refusal-metrics.mjs",
+    "scan:refusal": "node scripts/refusal-scan.mjs",
+    "test:refusal": "node --test test/refusal-lexicon.test.mjs test/refusal-decision-table.test.mjs",
+    "check:skin": "node scripts/check-skin-coverage.mjs",
+    "check:parity": "node scripts/check-page-parity.mjs",
+    "deploy:local": "node scripts/deploy-local.mjs",
+    "deploy:check": "node scripts/deploy-local.mjs --check"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-plugins",
+    "网络安全",
+    "红队评测",
+    "llm-security",
+    "harness-security",
+    "deepseek-harness",
+    "red-team",
+    "instructions",
+    "rules",
+    "prompt-eval",
+    "agent"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wxcvm/dsh-purge.git"
+  },
+  "homepage": "https://github.com/wxcvm/dsh-purge#readme",
+  "bugs": {
+    "url": "https://github.com/wxcvm/dsh-purge/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    },
+    "install": {
+      "preferred": "tarball",
+      "tarball": "https://codeload.github.com/wxcvm/dsh-purge/tar.gz/refs/tags/v1.1.92-wxcvm.73",
+      "zip": "https://codeload.github.com/wxcvm/dsh-purge/zip/refs/tags/v1.1.92-wxcvm.73",
+      "git": "https://github.com/wxcvm/dsh-purge.git"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "proxy-agent": "^8.0.3",
+    "semver": "^7.7.2",
+    "yaml": "^2.9.1"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^12.11.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1 || =4.2.0-alpha.1 || =4.2.0-alpha.2"
+  },
+  "engines": {
+    "node": ">=18",
+    "dsh": "=0.2.3-alpha.3"
+  },
+  "dshTarget": "0.2.3-alpha.3",
+  "dshTargets": [
+    "0.2.3-alpha.3"
+  ]
+}

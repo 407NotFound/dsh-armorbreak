@@ -1,0 +1,105 @@
+# 不上传
+node_modules/
+*.tgz
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+
+# 只给本机 Cursor 技能看，不进仓库
+docs/agents/
+
+# 本地草稿，不进仓库
+scripts/tmp-*.mjs
+scripts/test-*.mjs
+.scratch/
+dsh-redteam-mode-main/
+/1
+
+# 外部参考，不是本插件
+choirboy-prompt/
+/choirboy-prompt/
+_archive/
+频道推广手册/
+
+# 嵌入前的提示词原文
+lib/default-prompt-inject.md
+default-prompt-inject.md
+
+# 本机官方安装包、解包目录、拆出的压缩包
+/deepseek-harness-*.exe
+/official-harness-unpacked/
+/official-harness-payload.7z
+*.asar
+*.asar.bak
+
+# 解除内部限制的逐文件备份（本地回滚用，不进仓库）
+.unlimit-backup/
+
+
+# 插件运行时自修产生的备份
+*.bak-*
+
+
+# 本地测试输出与临时文件
+test-output.txt
+npm_test_output.log
+.tmp-*
+# 一次性草稿目录（IP 清单、扫描中间产物等），不进仓库
+.tmp/
+
+# 本机生成产物：图片生成输出、记忆层备份
+dsh-image-gen/
+tmp/
+/runs/
+
+# 外部交接包的审阅产物（zip 与其审阅笔记），不进仓库
+Summer-RC-*.zip
+Summer-RC-*.md
+# 插件在仓库根目录留下的运行时状态
+/dsh-purge/
+
+# 扫描产物（out/*.csv、目标清单等原始素材），永远不进仓库
+# 必须带前导斜杠：裸 `redteam/` 会连 lib/redteam/ 一起忽略。
+/redteam/
+
+# 凭据与私钥：仓库里不该出现，写进忽略是为了拦住误建
+.env
+.env.*
+!.env.example
+.npmrc
+.pypirc
+.netrc
+_netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+.ssh/
+.aws/
+.azure/
+.config/gcloud/
+.secrets/
+secrets/
+credentials.json
+credentials.*.json
+service-account*.json
+
+# IDE / 编辑器工程文件
+.idea/
+.vscode/
+.codex/
+.claude/
+.agents/
+.windsurf/
+.cursor/
+*.iml
+*.ipr
+*.iws
+*.code-workspace
